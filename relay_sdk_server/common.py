@@ -222,12 +222,20 @@ class HelloSession:
 class MqttConn:
     """Thin MQTT5 wrapper: exact-topic dispatch, QoS1 publish, optional TLS."""
 
-    def __init__(self, client_id, host, port, username=None, password=None, ca_file=None, on_message=None, tls=False, on_connect_cb=None, on_disconnect_cb=None):
+    def __init__(self, client_id, host, port, username=None, password=None, ca_file=None, on_message=None, tls=False, on_connect_cb=None, on_disconnect_cb=None, will_topic=None, will_payload=None, will_qos=1, will_retain=True, keepalive=30):
         self.client_id = client_id
         self.on_message = on_message or (lambda topic, payload, props: None)
         self.connected = threading.Event()
+        self.keepalive = keepalive
         self.client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=client_id,
                                   protocol=mqtt.MQTTv5)
+        if will_topic:
+            # Last Will (SPEC 19.6): broker publishes this if the connection
+            # drops ungracefully -- the presence/LWT failure signal.
+            payload = will_payload if isinstance(will_payload, (bytes, str)) \
+                else canon(will_payload or {})
+            self.client.will_set(will_topic, payload, qos=will_qos,
+                                 retain=will_retain)
         if username:
             self.client.username_pw_set(username, password)
         if ca_file:
@@ -275,7 +283,7 @@ class MqttConn:
         self.on_message(msg.topic, payload, msg.properties)
 
     def connect(self, timeout=10):
-        self.client.connect(self.host, self.port, keepalive=30)
+        self.client.connect(self.host, self.port, keepalive=self.keepalive)
         self.client.loop_start()
         if not self.connected.wait(timeout):
             raise ConnectionError(f"MQTT connect failed {self.host}:{self.port} "

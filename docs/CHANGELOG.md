@@ -2,6 +2,8 @@
 
 ## v0.1.0-poc（2026-12-24）
 
+- 2026-12-24：SPEC §19 HiveMQ 真 broker 實測同步：MqttConn LWT presence、主掛點 LWT/心跳偵測、wrapped 同步備援（core 實測 15/15）
+
 - 2026-12-24：README History 章節 + docs/CHANGELOG.md；修正狀態敘述與文件索引
 - 2026-12-24：SPEC §19：多 client KV 服務、備援群成員證書、切換 rekey 與 wrapped 上下文延續（`d8384ad`）
 - 2026-12-24：補齊 .gitignore、LICENSE 佔位、SECURITY.md、CI workflow、版本 badge（`bad94bb`）
