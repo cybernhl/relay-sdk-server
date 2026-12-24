@@ -14,3 +14,7 @@ or `RELAY_CORE_PUBLISHED=1` with core artifacts in mavenLocal.
 
 Not yet compiled locally (Gradle daemon networking blocked on dev host); CI verifies.
 Python PoC remains behavior reference.
+
+## Spring Boot starter（JVM）
+
+`spring-boot-starter/` + `sample-spring-boot/`：autoconfigure、properties、bean/lifecycle，文件見 `../docs/spring-boot.md`。需 core sibling 或已發布 core artifacts 才 include；盲寫，CI 驗證。

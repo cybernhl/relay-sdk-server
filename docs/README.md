@@ -6,3 +6,4 @@
 
 - [kmp.md](kmp.md)：KMP SDK 骨架（Phase 4）
 - [Git 工作規則（fetch/pull 先行、不開分支）](git-workflow.md)
+- [spring-boot.md](spring-boot.md)：Spring Boot starter 整合（autoconfigure/properties/bean，WebFlux/servlet 範例）

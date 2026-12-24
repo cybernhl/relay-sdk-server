@@ -3,6 +3,8 @@
 
 ## v0.2.0-SNAPSHOT（2026-12-24）
 
+- 2026-12-24：Spring Boot starter：`kmp/spring-boot-starter` autoconfigure + `relay.server.*` properties + ProcessingCallbacks bean 偵測註冊 RelayServer/lifecycle，WebFlux/servlet 範例與 sample-spring-boot demo app（盲寫，CI 驗證），文件 docs/spring-boot.md
+
 - 2026-12-24：Git 工作規則 docs/git-workflow.md（動手前 fetch/pull --rebase 同步、不開分支、禁止 force push）
 
 - 2026-12-24：KMP 骨架（Phase 4）：`kmp/` 模組化單一職責、JVM/Android/iOS targets、expect/actual 平台層、單元測試範例、CI（JVM jar/Android AAR/iOS XCFramework）；未本機編譯（Gradle daemon 網路被擋，盲寫先行），由 CI 驗證
