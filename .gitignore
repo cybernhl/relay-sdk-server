@@ -1,6 +1,27 @@
+# Python
 __pycache__/
-*.pyc
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+# Env / secrets / credentials
 .env
-runtime/
+.env.*
+!.env.example
 *.key
 *.pem
+*.crt
+credentials*.json
+secrets/
+# Runtime / cache
+runtime/
+*.log
+.cache/
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

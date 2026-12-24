@@ -1,5 +1,9 @@
 # relay-sdk-server
 
+[![CI](https://github.com/cybernhl/relay-sdk-server/actions/workflows/ci.yml/badge.svg)](https://github.com/cybernhl/relay-sdk-server/actions/workflows/ci.yml)
+
+Version: `v0.1.0-poc`（PoC 階段，介面可能變更）
+
 Server SDK — processing-side integration: prepare-request and process-response callbacks over a matched session.
 
 Server SDK：加工端整合，prepare-request / process-response callback
