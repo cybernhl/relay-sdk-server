@@ -41,6 +41,8 @@ PoC 已拆分進本 repo（`v0.1.0-poc`），機制經本地 PoC 與 smoke test 
 
 > PoC 轉正式規劃：[PRODUCTION-PLAN（relay-market-api 主副本）](https://github.com/cybernhl/relay-market-api/blob/main/docs/PRODUCTION-PLAN.md)，本 repo 不複製內容。
 
+> Git 規則：動手前先 fetch / pull --rebase 同步、不開分支、不 force push，見 [docs/git-workflow.md](docs/git-workflow.md)。
+
 ## History / 變更歷史
 
 | 日期 | 版本 | 變更 |
@@ -54,6 +56,8 @@ PoC 已拆分進本 repo（`v0.1.0-poc`），機制經本地 PoC 與 smoke test 
 | 2026-12-24 | v0.1.0-poc | README/docs 連結 PRODUCTION-PLAN 主副本（relay-market-api） |
 
 | 2026-12-24 | v0.2.0-SNAPSHOT | KMP 骨架（Phase 4）：`kmp/` 模組化單一職責、JVM/Android/iOS targets、CI 三 job；未本機編譯，CI 驗證 |
+
+| 2026-12-24 | v0.1.0-poc | Git 工作規則：fetch/pull 先行、不開分支（docs/git-workflow.md） |
 
 完整紀錄見 [docs/CHANGELOG.md](docs/CHANGELOG.md)。
 
