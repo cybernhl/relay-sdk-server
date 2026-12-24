@@ -1,0 +1,11 @@
+# relay-sdk-server CHANGELOG
+
+## v0.1.0-poc（2026-12-24）
+
+- 2026-12-24：README History 章節 + docs/CHANGELOG.md；修正狀態敘述與文件索引
+- 2026-12-24：SPEC §19：多 client KV 服務、備援群成員證書、切換 rekey 與 wrapped 上下文延續（`d8384ad`）
+- 2026-12-24：補齊 .gitignore、LICENSE 佔位、SECURITY.md、CI workflow、版本 badge（`bad94bb`）
+- 2026-12-24：PoC 拆分進 repo：server_agent 加工範例 + RelayServerSdk facade，核心 vendored（`bb4fdee`）
+- 2026-12-24：初始骨架：README + docs/integration.md（`8c25331`）
+
+> 本 repo 全程 private；授權方式待定（見 LICENSE 佔位）。

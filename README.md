@@ -25,7 +25,7 @@ Server SDK：加工端整合，prepare-request / process-response callback
 
 ## 狀態
 
-PoC 規劃中：機制已在本地 PoC 驗證，本 repo 為正式拆分骨架，尚未發布。
+PoC 已拆分進本 repo（`v0.1.0-poc`），機制經本地 PoC 與 smoke test 驗證；尚未發布正式版，介面可能變更。
 
 ## 文件
 
@@ -38,3 +38,15 @@ PoC 規劃中：機制已在本地 PoC 驗證，本 repo 為正式拆分骨架�
 ## Server 群組與容錯（SPEC §19）
 
 一台 server 服務多台 client：`relay_sdk_server/server_group.py`（vendored 自 relay-sdk-core）提供多 client KV 狀態（client_id+session_id 命名空間隔離、每 client 併發上限與公平排程、txn 上下文/seq/配額/最後活動）；賣方可加入多台 server 成群（主/備、優先序），成員須持商城簽章證書，移除即撤銷並輪替群組金鑰；session key 不在群內明文共享，切換時 rekey，需延續的 txn 上下文以群組金鑰 wrapped 同步。KV/JSON 用 canonical 編碼，body base64；MD5 不用於傳輸。
+
+## History / 變更歷史
+
+| 日期 | 版本 | 變更 |
+|---|---|---|
+| 2026-12-24 | v0.1.0-poc | 初始骨架：README + docs/integration.md（`8c25331`） |
+| 2026-12-24 | v0.1.0-poc | PoC 拆分進 repo：server_agent 加工範例 + RelayServerSdk facade，核心 vendored（`bb4fdee`） |
+| 2026-12-24 | v0.1.0-poc | 補齊 .gitignore、LICENSE 佔位、SECURITY.md、CI workflow、版本 badge（`bad94bb`） |
+| 2026-12-24 | v0.1.0-poc | SPEC §19：多 client KV 服務、備援群成員證書、切換 rekey 與 wrapped 上下文延續（`d8384ad`） |
+| 2026-12-24 | v0.1.0-poc | README History 章節 + docs/CHANGELOG.md；修正狀態敘述與文件索引 |
+
+完整紀錄見 [docs/CHANGELOG.md](docs/CHANGELOG.md)。
