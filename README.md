@@ -26,3 +26,7 @@ PoC 規劃中：機制已在本地 PoC 驗證，本 repo 為正式拆分骨架�
 ## 文件
 
 見 [docs/](docs/README.md)。
+
+## PoC 程式碼
+
+`relay_sdk_server/`：server_agent（加工端 prepare/process-response 範例）+ sdk facade（只露 start/session_ready/match_outcome）。核心模組 vendored，見 [VENDORED.md](VENDORED.md)。測試：`python3 tests/test_smoke.py`。
