@@ -60,3 +60,4 @@ PoC 已拆分進本 repo（`v0.1.0-poc`），機制經本地 PoC 與 smoke test 
 ## KMP SDK（Phase 4）
 
 `kmp/`：Kotlin Multiplatform + Ktor，server-api/server-runtime/sample 三模組。詳見 [docs/kmp.md](docs/kmp.md)。未本機編譯，CI 驗證。
+- 2026-12-24 KMP CI blind fix: Android target gated by RELAY_ANDROID=1 (runner ANDROID_HOME no longer hijacks JVM/iOS jobs), Android/iOS jobs continue-on-error with SDK34 install, iOS job compiles Kotlin/Native instead of missing XCFramework task.

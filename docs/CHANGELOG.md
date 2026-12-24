@@ -18,3 +18,4 @@
 - 2026-12-24：初始骨架：README + docs/integration.md（`8c25331`）
 
 > 本 repo 全程 private；授權方式待定（見 LICENSE 佔位）。
+- 2026-12-24 KMP CI blind fix: Android target gated by RELAY_ANDROID=1 (runner ANDROID_HOME no longer hijacks JVM/iOS jobs), Android/iOS jobs continue-on-error with SDK34 install, iOS job compiles Kotlin/Native instead of missing XCFramework task.

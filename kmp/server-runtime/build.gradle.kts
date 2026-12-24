@@ -2,13 +2,13 @@ plugins {
     alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.kotlin.serialization)
     id("maven-publish")
-    if (System.getenv("ANDROID_HOME") != null || System.getenv("ANDROID_SDK_ROOT") != null) {
+    if (System.getenv("RELAY_ANDROID") == "1") {
         alias(libs.plugins.android.library)
     }
 }
 kotlin {
     jvm()
-    if (System.getenv("ANDROID_HOME") != null || System.getenv("ANDROID_SDK_ROOT") != null) {
+    if (System.getenv("RELAY_ANDROID") == "1") {
         androidTarget { publishLibraryVariants("release") }
     }
     iosX64(); iosArm64(); iosSimulatorArm64()
@@ -25,6 +25,6 @@ kotlin {
         commonTest.dependencies { implementation(kotlin("test")) }
     }
 }
-if (System.getenv("ANDROID_HOME") != null || System.getenv("ANDROID_SDK_ROOT") != null) {
+if (System.getenv("RELAY_ANDROID") == "1") {
     android { namespace = "com.cybernhl.relay.server.runtime"; compileSdk = 34; defaultConfig { minSdk = 24 } }
 }
