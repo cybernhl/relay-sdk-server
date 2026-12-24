@@ -66,3 +66,35 @@ jobs:
           name: ios-xcframework
           path: kmp/**/build/XCFrameworks/**
           if-no-files-found: warn
+
+  spring-starter:
+    # Starter/sample need relay-sdk-core (private sibling). Default GITHUB_TOKEN
+    # cannot checkout another private repo, so set repo secret
+    # RELAY_CORE_REPO_TOKEN (fine-grained PAT, read-only Contents on
+    # cybernhl/relay-sdk-core) to enable composite-build compilation here.
+    # Without the secret this job warns and skips instead of failing red;
+    # alternative: publish core to a Maven repo and build with
+    # RELAY_CORE_PUBLISHED=1 (settings.gradle.kts already supports it).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { path: relay-sdk-server }
+      - id: core
+        continue-on-error: true
+        uses: actions/checkout@v4
+        with:
+          repository: cybernhl/relay-sdk-core
+          token: ${{ secrets.RELAY_CORE_REPO_TOKEN }}
+          path: relay-sdk-core
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "17" }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: "8.11.1" }
+      - name: Spring Boot starter compile + test (composite build)
+        if: steps.core.outcome == 'success'
+        working-directory: relay-sdk-server/kmp
+        run: gradle --no-daemon :spring-boot-starter:test :sample-spring-boot:compileKotlin --stacktrace
+      - name: Starter compile skipped (no core access)
+        if: steps.core.outcome != 'success'
+        run: |
+          echo "::warning::relay-sdk-core checkout failed (private sibling). Set RELAY_CORE_REPO_TOKEN secret (read-only Contents on cybernhl/relay-sdk-core) so the Spring Boot starter is compiled in CI, or publish core artifacts and use RELAY_CORE_PUBLISHED=1."

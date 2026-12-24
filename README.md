@@ -59,6 +59,8 @@ PoC 已拆分進本 repo（`v0.1.0-poc`），機制經本地 PoC 與 smoke test 
 
 | 2026-12-24 | v0.1.0-poc | Git 工作規則：fetch/pull 先行、不開分支（docs/git-workflow.md） |
 
+| 2026-12-24 | v0.2.0-SNAPSHOT | KMP 修正：android {} 改 extensions.configure<LibraryExtension>；CI 補 spring-starter job（sibling core composite build，需 RELAY_CORE_REPO_TOKEN secret，無 secret 警告跳過）；不本機跑 gradle，CI 驗證 |
+
 完整紀錄見 [docs/CHANGELOG.md](docs/CHANGELOG.md)。
 
 ## KMP SDK（Phase 4）

@@ -3,6 +3,8 @@
 
 ## v0.2.0-SNAPSHOT（2026-12-24）
 
+- 2026-12-24：KMP 修正 + CI spring-starter job：android configure 修正；starter 編譯需 RELAY_CORE_REPO_TOKEN（read-only core）secret，未設警告跳過，替代 RELAY_CORE_PUBLISHED=1 maven 流程；不本機跑 gradle
+
 - 2026-12-24：Spring Boot starter：`kmp/spring-boot-starter` autoconfigure + `relay.server.*` properties + ProcessingCallbacks bean 偵測註冊 RelayServer/lifecycle，WebFlux/servlet 範例與 sample-spring-boot demo app（盲寫，CI 驗證），文件 docs/spring-boot.md
 
 - 2026-12-24：Git 工作規則 docs/git-workflow.md（動手前 fetch/pull --rebase 同步、不開分支、禁止 force push）

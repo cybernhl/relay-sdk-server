@@ -26,5 +26,5 @@ kotlin {
     }
 }
 if (System.getenv("RELAY_ANDROID") == "1") {
-    android { namespace = "com.cybernhl.relay.server.runtime"; compileSdk = 34; defaultConfig { minSdk = 24 } }
+    extensions.configure<com.android.build.gradle.LibraryExtension>("android") { namespace = "com.cybernhl.relay.server.runtime"; compileSdk = 34; defaultConfig { minSdk = 24 } }
 }
