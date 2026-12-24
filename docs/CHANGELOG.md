@@ -2,6 +2,8 @@
 
 ## v0.1.0-poc（2026-12-24）
 
+- 2026-12-24：連結 PRODUCTION-PLAN 主副本（relay-market-api docs/PRODUCTION-PLAN.md），不複製內容
+
 - 2026-12-24：SPEC §19 HiveMQ 真 broker 實測同步：MqttConn LWT presence、主掛點 LWT/心跳偵測、wrapped 同步備援（core 實測 15/15）
 
 - 2026-12-24：README History 章節 + docs/CHANGELOG.md；修正狀態敘述與文件索引

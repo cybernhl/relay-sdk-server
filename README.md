@@ -39,6 +39,8 @@ PoC 已拆分進本 repo（`v0.1.0-poc`），機制經本地 PoC 與 smoke test 
 
 一台 server 服務多台 client：`relay_sdk_server/server_group.py`（vendored 自 relay-sdk-core）提供多 client KV 狀態（client_id+session_id 命名空間隔離、每 client 併發上限與公平排程、txn 上下文/seq/配額/最後活動）；賣方可加入多台 server 成群（主/備、優先序），成員須持商城簽章證書，移除即撤銷並輪替群組金鑰；session key 不在群內明文共享，切換時 rekey，需延續的 txn 上下文以群組金鑰 wrapped 同步。KV/JSON 用 canonical 編碼，body base64；MD5 不用於傳輸。
 
+> PoC 轉正式規劃：[PRODUCTION-PLAN（relay-market-api 主副本）](https://github.com/cybernhl/relay-market-api/blob/main/docs/PRODUCTION-PLAN.md)，本 repo 不複製內容。
+
 ## History / 變更歷史
 
 | 日期 | 版本 | 變更 |
@@ -49,5 +51,6 @@ PoC 已拆分進本 repo（`v0.1.0-poc`），機制經本地 PoC 與 smoke test 
 | 2026-12-24 | v0.1.0-poc | SPEC §19：多 client KV 服務、備援群成員證書、切換 rekey 與 wrapped 上下文延續（`d8384ad`） |
 | 2026-12-24 | v0.1.0-poc | README History 章節 + docs/CHANGELOG.md；修正狀態敘述與文件索引 |
 | 2026-12-24 | v0.1.0-poc | SPEC §19 HiveMQ 真 broker 實測同步：MqttConn LWT presence、主掛點 LWT/心跳偵測、wrapped 同步備援（core 實測 15/15） |
+| 2026-12-24 | v0.1.0-poc | README/docs 連結 PRODUCTION-PLAN 主副本（relay-market-api） |
 
 完整紀錄見 [docs/CHANGELOG.md](docs/CHANGELOG.md)。
