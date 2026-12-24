@@ -34,3 +34,7 @@ PoC 規劃中：機制已在本地 PoC 驗證，本 repo 為正式拆分骨架�
 ## PoC 程式碼
 
 `relay_sdk_server/`：server_agent（加工端 prepare/process-response 範例）+ sdk facade（只露 start/session_ready/match_outcome）。核心模組 vendored，見 [VENDORED.md](VENDORED.md)。測試：`python3 tests/test_smoke.py`。
+
+## Server 群組與容錯（SPEC §19）
+
+一台 server 服務多台 client：`relay_sdk_server/server_group.py`（vendored 自 relay-sdk-core）提供多 client KV 狀態（client_id+session_id 命名空間隔離、每 client 併發上限與公平排程、txn 上下文/seq/配額/最後活動）；賣方可加入多台 server 成群（主/備、優先序），成員須持商城簽章證書，移除即撤銷並輪替群組金鑰；session key 不在群內明文共享，切換時 rekey，需延續的 txn 上下文以群組金鑰 wrapped 同步。KV/JSON 用 canonical 編碼，body base64；MD5 不用於傳輸。
