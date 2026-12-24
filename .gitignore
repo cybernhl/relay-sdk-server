@@ -25,3 +25,9 @@ runtime/
 .DS_Store
 .idea/
 .vscode/
+
+# Gradle / KMP
+.gradle/
+kmp/**/build/
+local.properties
+*.iml
