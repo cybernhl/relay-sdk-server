@@ -1,5 +1,10 @@
 # relay-sdk-server CHANGELOG
 
+## 2026-12-29 public 前整理
+
+- README 補結構圖（core/shared/app 分層對照）、模組職責表、快速開始、文件索引；LICENSE proprietary 佔位提醒（授權待 owner 決定）
+- secret 掃描（工作樹 + git history）：無真實密碼/token/私鑰，命中皆範例/測試佔位值
+- transport 洩漏檢查：公開面（README/plugin/demo）維持中性用語；技術文件與程式碼內部實作細節屬內部文件，public 前由 owner 決定揭露範圍
 
 ## v0.2.0-SNAPSHOT（2026-12-24）
 

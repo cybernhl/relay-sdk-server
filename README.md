@@ -12,6 +12,42 @@ Server SDK：加工端整合，prepare-request / process-response callback
 
 加工端 SDK：整合者實作 prepare-request / process-response callback，媒合、交握與 session 由 SDK 內部接管，公開介面只露加工與 session 狀態。
 
+## 結構（對照 core / shared / app 分層）
+
+本 repo 是 **shared 層（加工端 SDK）**：整合者只實作兩個 callback；core 模組 vendored 自 relay-sdk-core（見 VENDORED.md）。
+
+```
+relay-sdk-server/
+├── relay_sdk_server/
+│   ├── sdk.py            公開 facade（只露 start/session_ready/match_outcome）
+│   ├── server_agent.py   加工端 prepare/process-response 範例
+│   └── common/peer/init_brokers/server_group/…   vendored 共用模組
+├── kmp/
+│   ├── server-api/       公開介面（ProcessingCallbacks/RelayServer/Config）
+│   ├── server-runtime/   執行期實作
+│   ├── spring-boot-starter/  Spring Boot autoconfigure + properties
+│   └── sample/、sample-spring-boot/   範例 app
+├── docs/                 整合、KMP、Spring Boot 文件
+└── tests/                Python smoke test
+```
+
+| 模組 | 職責 |
+|---|---|
+| `sdk.py` / `kmp/server-api` | 整合者唯一入口：加工 callback 與 session 狀態 |
+| `server_agent.py` | 加工邏輯範例（prepare 加簽、process-response 改寫） |
+| vendored 共用模組 | 媒合/加密/session/§19 群組，來源見 VENDORED.md |
+| `kmp/spring-boot-starter` | Spring Boot 整合（bean 偵測、lifecycle） |
+| `kmp/sample*` | 最小範例與 Spring Boot demo app |
+
+## 快速開始
+
+```bash
+pip install -r requirements.txt
+python3 tests/test_smoke.py
+# 整合方式見 docs/integration.md；KMP/Spring Boot 見 docs/kmp.md、docs/spring-boot.md
+# KMP 建置走 GitHub Actions（不本機跑 Gradle）
+```
+
 ## 與其他 repo 的關係
 
 | Repo | 職責 |
@@ -22,14 +58,21 @@ Server SDK：加工端整合，prepare-request / process-response callback
 | relay-sdk-core | SDK 共用核心（私有） |
 | relay-sdk-server | 加工端 SDK |
 | relay-sdk-client | 執行端 SDK |
+| relay-demo-server-app | 加工端示意 app |
+| relay-demo-client-app | 執行端示意 app（含 Android demo） |
 
 ## 狀態
 
 PoC 已拆分進本 repo（`v0.1.0-poc`），機制經本地 PoC 與 smoke test 驗證；尚未發布正式版，介面可能變更。
 
-## 文件
+## 文件索引
 
-見 [docs/](docs/README.md)。
+- [docs/README.md](docs/README.md)：文件總索引
+- [docs/integration.md](docs/integration.md)：整合規劃
+- [docs/kmp.md](docs/kmp.md)：KMP SDK 骨架（Phase 4）
+- [docs/spring-boot.md](docs/spring-boot.md)：Spring Boot starter 整合
+- [VENDORED.md](VENDORED.md)：vendored 模組來源
+- [docs/CHANGELOG.md](docs/CHANGELOG.md)：變更歷史
 
 ## PoC 程式碼
 
@@ -43,10 +86,13 @@ PoC 已拆分進本 repo（`v0.1.0-poc`），機制經本地 PoC 與 smoke test 
 
 > Git 規則：動手前先 fetch / pull --rebase 同步、不開分支、不 force push，見 [docs/git-workflow.md](docs/git-workflow.md)。
 
+> 授權：`LICENSE` 目前為 proprietary 佔位（All rights reserved），正式授權方式待 owner 決定；public 前須先定版，勿逕行套用開源授權。
+
 ## History / 變更歷史
 
 | 日期 | 版本 | 變更 |
 |---|---|---|
+| 2026-12-29 | v0.1.0-poc | public 前整理：README 補結構圖/模組職責表/快速開始/文件索引、LICENSE 佔位提醒；secret 與 transport 洩漏掃描（見 docs/CHANGELOG） |
 | 2026-12-24 | v0.1.0-poc | 初始骨架：README + docs/integration.md（`8c25331`） |
 | 2026-12-24 | v0.1.0-poc | PoC 拆分進 repo：server_agent 加工範例 + RelayServerSdk facade，核心 vendored（`bb4fdee`） |
 | 2026-12-24 | v0.1.0-poc | 補齊 .gitignore、LICENSE 佔位、SECURITY.md、CI workflow、版本 badge（`bad94bb`） |
