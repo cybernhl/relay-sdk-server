@@ -1,5 +1,10 @@
 # relay-sdk-server CHANGELOG
 
+## 2026-12-29 AI agent 快速建置同步
+- docs/agent-import.md：AI agent 扮演 server 端（server-sdk + demo-server）
+  入口，指向 demo-server AGENT-IMPORT.md 與 agent-start.sh 一鍵啟動
+  （Python PoC、多組 client keys、debug、mock API）。
+
 ## 2026-12-29 public 前整理
 
 - README 補結構圖（core/shared/app 分層對照）、模組職責表、快速開始、文件索引；LICENSE proprietary 佔位提醒（授權待 owner 決定）

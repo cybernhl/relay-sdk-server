@@ -92,6 +92,7 @@ PoC 已拆分進本 repo（`v0.1.0-poc`），機制經本地 PoC 與 smoke test 
 
 | 日期 | 版本 | 變更 |
 |---|---|---|
+| 2026-12-29 | v0.1.0-poc | AI agent 快速扮演 server：docs/agent-import.md 指向 demo-server AGENT-IMPORT.md + agent-start.sh 一鍵啟動 |
 | 2026-12-29 | v0.1.0-poc | public 前整理：README 補結構圖/模組職責表/快速開始/文件索引、LICENSE 佔位提醒；secret 與 transport 洩漏掃描（見 docs/CHANGELOG） |
 | 2026-12-24 | v0.1.0-poc | 初始骨架：README + docs/integration.md（`8c25331`） |
 | 2026-12-24 | v0.1.0-poc | PoC 拆分進 repo：server_agent 加工範例 + RelayServerSdk facade，核心 vendored（`bb4fdee`） |
